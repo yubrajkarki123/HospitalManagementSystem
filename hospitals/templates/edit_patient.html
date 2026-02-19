@@ -1,0 +1,75 @@
+{% extends 'admin_nav.html' %}
+{% load static %}
+{% block content %}
+
+{% if error == "no" %}
+<script>
+    alert('Patient Record has been Updated');
+    window.location = '{% url "view_patient" %}';
+</script>
+{% endif %}
+
+{% if error == "yes" %}
+<script>
+    alert('Something went wrong, Try Again');
+</script>
+{% endif %}
+
+<div class="container card shadow my-5">
+    <div class="card-body">
+        <h5 class="p-2" style="border-bottom: 2px solid orange;">Edit Patient</h5>
+        <br>
+        <div class="container-fluid">
+            <form method="post">
+                {% csrf_token %}
+                <div class="form-row">
+
+                    <!-- Patient Name -->
+                    <div class="col-sm-12">
+                        <div class="form-group">
+                            <label>Patient Name</label>
+                            <input type="text" name="name" class="form-control" value="{{ patient.name }}" required>
+                        </div>
+                    </div>
+
+                    <!-- Mobile Number -->
+                    <div class="col-sm-12">
+                        <div class="form-group">
+                            <label>Mobile Number</label>
+                            <input type="text" name="mobile" class="form-control" value="{{ patient.mobile }}" required>
+                        </div>
+                    </div>
+
+                    <!-- Gender -->
+                    <div class="col-sm-12">
+                        <div class="form-group">
+                            <label>Gender</label><br>
+                            <div class="form-check form-check-inline">
+                                <input class="form-check-input" type="radio" name="gender" id="male" value="Male" {% if patient.gender == "Male" %}checked{% endif %}>
+                                <label class="form-check-label" for="male">Male</label>
+                            </div>
+                            <div class="form-check form-check-inline">
+                                <input class="form-check-input" type="radio" name="gender" id="female" value="Female" {% if patient.gender == "Female" %}checked{% endif %}>
+                                <label class="form-check-label" for="female">Female</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Address -->
+                    <div class="col-sm-12">
+                        <div class="form-group">
+                            <label>Address</label>
+                            <textarea name="address" class="form-control" rows="3" required>{{ patient.address }}</textarea>
+                        </div>
+                    </div>
+
+                </div>
+
+                <hr>
+                <input type="submit" value="Update" class="btn btn-primary">
+            </form>
+        </div>
+    </div>
+</div>
+
+{% endblock content %}

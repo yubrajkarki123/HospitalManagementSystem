@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    {% load static %}
+    <title>Hospital Management System</title>
+    <link rel="icon" href="{% static 'images/favicon.ico' %}">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css">
+
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://pro.fontawesome.com/releases/v5.10.0/css/all.css"/>
+
+    <!-- Ionicons -->
+    <script src="https://unpkg.com/ionicons@5.0.0/dist/ionicons.js"></script>
+
+    <!-- jQuery, Popper.js, Bootstrap JS -->
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.4.1/jquery.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.7/umd/popper.min.js"></script>
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.3.1/js/bootstrap.min.js"></script>
+
+    <!-- DataTables -->
+    <link rel="stylesheet" href="//cdn.datatables.net/1.10.19/css/jquery.dataTables.min.css">
+    <script src="//cdn.datatables.net/1.10.19/js/jquery.dataTables.min.js"></script>
+
+    <script>
+        $(document).ready(function () {
+            $('#myTable').DataTable();
+        });
+    </script>
+
+    <style>
+
+        body {
+            background-color: #f4f7fa;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        /* Premium Gradient Navbar */
+        .navbar-custom {
+            background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+            border-bottom: 1px solid rgba(255,255,255,0.2);
+            padding: 10px 25px;
+        }
+
+        /* Circular Premium Logo */
+        .logo-badge {
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #00c6ff, #0072ff);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 24px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+            margin-right: 15px;
+            transition: 0.3s ease-in-out;
+        }
+
+        .logo-badge:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 25px rgba(0, 114, 255, 0.6);
+        }
+
+        /* Brand Text */
+        .navbar-brand {
+            font-size: 22px;
+            font-weight: 600;
+            letter-spacing: 1px;
+            color: #ffffff !important;
+        }
+
+        /* Navbar Links */
+        .nav-link {
+            color: white !important;
+            font-weight: 500;
+            margin-left: 12px;
+            transition: 0.3s;
+        }
+
+        .nav-link:hover {
+            color: #00c6ff !important;
+            transform: translateY(-2px);
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<nav class="navbar navbar-expand-sm navbar-dark navbar-custom">
+
+    <!-- Circular Logo -->
+    <div class="logo-badge">
+        <i class="fas fa-hospital-symbol"></i>
+    </div>
+
+    <!-- Brand Name -->
+    <a class="navbar-brand" href="#">Hospital Management System</a>
+
+    <!-- Toggle Button -->
+    <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#collapsibleNavbar">
+        <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <!-- Navbar Links -->
+    <div class="collapse navbar-collapse" id="collapsibleNavbar">
+        <ul class="navbar-nav ml-auto text-center">
+            <li class="nav-item">
+                <a class="nav-link" href="{% url 'index' %}">
+                    <ion-icon name="home-sharp"></ion-icon> Home
+                </a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="{% url 'about' %}">
+                    <ion-icon name="people"></ion-icon> About
+                </a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="{% url 'contact' %}">
+                    <ion-icon name="call"></ion-icon> Contact
+                </a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="{% url 'login' %}">
+                    <i class="fas fa-sign-in-alt"></i> Admin Login
+                </a>
+            </li>
+        </ul>
+    </div>
+</nav>
+
+<!-- Content Block -->
+{% block body %}{% endblock %}
+
+</body>
+</html>

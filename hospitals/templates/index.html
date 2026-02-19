@@ -1,0 +1,68 @@
+{% extends 'navigation.html' %}
+{% load static %}
+{% block body %}
+
+<style>
+  /* Jumbotron styles */
+  .jumbotron {
+    width: 100%;
+    height: 550px;
+    background-image: url('{% static "images/h3.jpg" %}');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: white;
+  }
+
+  /* Optional overlay for better text readability */
+  .jumbotron::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background-color: rgba(0, 0, 0, 0.5); /* dark overlay */
+    z-index: 1;
+  }
+
+  /* Quote styling */
+  .jumbotron h5.glow {
+    position: relative;
+    z-index: 2;
+    font-size: 50px;
+    font-weight: bold;
+    max-width: 90%;
+    margin: auto;
+    -webkit-animation: glow 1s ease-in-out infinite alternate;
+    -moz-animation: glow 1s ease-in-out infinite alternate;
+    animation: glow 1s ease-in-out infinite alternate;
+  }
+
+  @-webkit-keyframes glow {
+    from {
+      text-shadow: 0 0 10px #eeeeee, 0 0 20px #000000, 0 0 30px #9554b3, 0 0 50px #9554b3;
+    }
+    to {
+      text-shadow: 0 0 20px #ff4da6, 0 0 40px #ff4da6, 0 0 60px #ff4da6, 0 0 80px #ff4da6;
+    }
+  }
+
+  @keyframes glow {
+    from {
+      text-shadow: 0 0 10px #eeeeee, 0 0 20px #000000, 0 0 30px #9554b3, 0 0 50px #9554b3;
+    }
+    to {
+      text-shadow: 0 0 20px #ff4da6, 0 0 40px #ff4da6, 0 0 60px #ff4da6, 0 0 80px #ff4da6;
+    }
+  }
+</style>
+
+<div class="jumbotron">
+  <h5 class="glow">“Organizing Care And Empowering Lives”</h5>
+</div>
+
+{% endblock %}
